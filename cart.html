@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cart - TMP</title>
+<link rel="stylesheet" href="style/style.css" />
+</head>
+<body>
+<nav class="nav">
+<span class="logo">TMP Mods</span>
+<div class="nav-left">
+<button class="back-btn" id="backBtn" type="button" aria-label="Go back">&larr;</button>
+<button class="forward-btn" id="forwardBtn" type="button" aria-label="Go forward">&rarr;</button>
+</div>
+<button class="drive-home" id="driveHomeBtn" type="button" data-i18n="drive_home">Drive home</button>
+<div class="nav-links">
+<button class="settings-btn" id="settingsBtn" type="button" aria-label="Settings" data-i18n="settings">Settings</button>
+<button class="logout-btn" id="logoutBtn" type="button" data-i18n="logout">Log out</button>
+</div>
+</nav>
+
+<div class="settings-panel" id="settingsPanel" aria-hidden="true">
+<div class="settings-card">
+<aside class="settings-sidebar">
+<h3 class="settings-title" data-i18n="settings_title">Settings</h3>
+<p class="settings-subtitle" data-i18n="settings_subtitle">User Settings</p>
+<nav class="settings-nav" aria-label="Settings sections">
+<button class="settings-nav-item active" type="button" data-settings-tab="language" data-i18n="settings_tab_language">Language</button>
+<button class="settings-nav-item" type="button" data-settings-tab="design" data-i18n="settings_tab_design">Design Profile</button>
+<button class="settings-nav-item" type="button" data-settings-tab="led" data-i18n="settings_tab_led">LED Profile</button>
+</nav>
+</aside>
+<section class="settings-content">
+<div class="settings-head">
+<p class="settings-section-kicker" data-i18n="settings_subtitle">User Settings</p>
+<button class="settings-close" id="settingsClose" type="button" aria-label="Close settings">
+<span class="close-icon" aria-hidden="true"></span>
+<span class="close-label" data-i18n="close">Close</span>
+</button>
+</div>
+<div class="settings-panes">
+<section class="settings-pane active" data-settings-pane="language">
+<div class="settings-block">
+<h4 data-i18n="language_label">Language</h4>
+<div class="settings-row">
+<label class="settings-label" for="langSelect" data-i18n="language_label">Language</label>
+<select id="langSelect" class="settings-select">
+<option value="en">English</option>
+<option value="de" data-i18n="language_de">German</option>
+</select>
+</div>
+</div>
+</section>
+<section class="settings-pane" data-settings-pane="design">
+<div class="settings-block">
+<h4 data-i18n="design_profile">Design Profile</h4>
+<div class="settings-row">
+<label class="settings-label" for="themeSelect" data-i18n="design_label">Design</label>
+<select id="themeSelect" class="settings-select">
+<option value="default" data-i18n="design_default">Default</option>
+<option value="light" data-i18n="design_light">Light Mode</option>
+<option value="scenic" data-i18n="design_scenic">Scenic Mode</option>
+<option value="night" data-i18n="design_night">Night Run</option>
+<option value="scanline" data-i18n="design_scanline">Scanline</option>
+</select>
+</div>
+</div>
+</section>
+<section class="settings-pane" data-settings-pane="led">
+<div class="settings-block">
+<h4 data-i18n="led_profile">LED Profile</h4>
+<div class="led-settings">
+<div class="led-head">
+<span class="settings-label" data-i18n="led_speed">Transition per color</span>
+<button class="led-reset" id="ledReset" type="button" data-i18n="led_reset">Reset</button>
+</div>
+<div class="led-speed-row">
+<div class="led-speed-top">
+<span class="filter-label" data-i18n="transition">Transition</span>
+<span class="led-speed-value" id="ledSpeedValue">30s</span>
+</div>
+<input class="led-speed" id="ledSpeed" type="range" min="5" max="120" step="5" value="30" />
+</div>
+<div class="led-colors" id="ledColors"></div>
+<button class="led-add" id="ledAddColor" type="button" data-i18n="led_add">Add color</button>
+</div>
+</div>
+</section>
+</div>
+</section>
+</div>
+</div>
+<header class="page-hero">
+<h1>Cart</h1>
+<p class="muted">Review your selected edits and download them as files.</p>
+</header>
+
+<section class="cart-page">
+<div class="cart-toolbar">
+<p class="cart-summary">Items in cart: <strong id="cartTotal">0</strong></p>
+<label class="download-label" id="downloadAllBtn" aria-label="Download all">
+<input class="input" type="checkbox" />
+<span class="circle">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0l4-4m-4 4l-4-4M4 17v2h16v-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span class="square"></span>
+</span>
+<span class="title" data-i18n="download_all">Download all</span>
+<span class="title" data-i18n="ready">Downloaded</span>
+</label>
+</div>
+<div class="cart-clean" id="cartPageList"></div>
+</section>
+
+<div class="download-overlay" id="downloadOverlay" aria-hidden="true">
+<div class="download-overlay-card code-panel">
+<div class="code-head">
+<strong data-i18n="download_guide_title">download-guide.js</strong>
+<button class="code-close" id="downloadOverlayClose" type="button" aria-label="Close">&times;</button>
+</div>
+<code class="code-block" data-i18n="download_guide_code">Allow download in browser prompt.</code>
+<p class="code-note" data-i18n="download_guide_note">When prompted, click Allow.</p>
+</div>
+</div>
+
+<script src="java/script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
